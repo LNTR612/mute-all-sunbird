@@ -14,10 +14,10 @@ A [Sunbird](https://github.com/sunbird-tools/sunbird) plugin for Discord Phoenix
 2. Press **+ URL** and paste this link:
 
    ```
-   https://raw.githubusercontent.com/LNTR612/mute-all-sunbird/main/mute-all.js
+   https://raw.githubusercontent.com/LNTR612/mute-all-sunbird/main/mute-all.wasm
    ```
 
-The plugin starts right away. You can also download `mute-all.js` and pick it with **+ File**.
+The plugin starts right away. You can also download [`mute-all.wasm`](mute-all.wasm) and pick it with **+ File**.
 
 ## Settings
 
@@ -36,8 +36,8 @@ The plugin starts right away. You can also download `mute-all.js` and pick it wi
 | Permission | Why |
 | --- | --- |
 | `gateway` | To know when you join a server |
-| `discord-read` | To get the list of your servers |
-| `discord-write` | To mute them |
+| `discord_read` | To get the list of your servers |
+| `discord_write` | To mute them |
 
 It only talks to Discord, and it collects nothing.
 
@@ -45,6 +45,34 @@ It only talks to Discord, and it collects nothing.
 
 Discord Phoenix with Sunbird on Windows, Linux or macOS.
 
+## Building
+
+The plugin is written in Rust and compiled to WebAssembly. The code is in [`mute-all/src/lib.rs`](mute-all/src/lib.rs).
+
+You need:
+
+- the toolchain in [`rust-toolchain.toml`](rust-toolchain.toml)
+- `wasm-opt` from Binaryen
+- Sunbird's `plugin-pack`:
+
+  ```sh
+  cargo install --locked --git https://github.com/sunbird-tools/sunbird --rev 8e0c24c295da665348d41b80b45263229f375b1c plugin-pack
+  ```
+
+Then run:
+
+```sh
+./build.sh
+```
+
+This writes `mute-all.wasm` to this folder.
+
+## Disclaimer
+
+Client mods are against Discord's Terms of Service. Use it at your own risk.
+
 ## License
 
-GPL-3.0-or-later
+Copyright (c) 2026 LNTR612
+
+Licensed under [GPL-3.0-or-later](LICENSE).
